@@ -6,7 +6,7 @@ macOS menu bar app that displays clickable space indicators. Integrates with Yab
 ## Current State
 - **Version:** 1.13.0 installed locally and [published as latest](https://github.com/carcot/YabaiSpaces/releases/tag/v1.13.0); downloaded assets match verified local files. Runtime source matches 1.12.0 and retains the memory fix/shared capture service. See `SESSION_LOG.md`; historical 1.10.0 has the capture leak.
 - **Status:** Exact packaged clean signed universal Release app verified and installed/restarted; all 56 tests passed with no skips in 105.504 seconds. Both backend memory/pixel/timing checks and two actual panel cycles pass. Another real wake cycle and multi-day soak are not established by this fresh build.
-- **Last work:** November 6, 2026 - committed/pushed the recovery documentation, installed/restarted and published the requested fresh 1.13.0 universal bundle, then verified its tag, downloads and running app. It does not bundle skhd or implement a new YS sleep/wake fix.
+- **Last work:** November 13, 2026 - repaired the separate high-level skhd service after an update replaced its established signing identity. Preserved the updated 0.2.4-9b609b1 version, restored Apple Development signing, verified the active listener and Input Monitoring, and obtained user confirmation that Right-Command/Right-Shift taps both work. YS remains running at 1.13.0; no YS runtime change or new sleep/wake fix. Recovery documentation remains local; GitHub has not been updated.
 
 ## Key Files to Know
 | File | Purpose |

@@ -1,5 +1,15 @@
 # Keyboard handlers and recovery
 
+## November 13, 2026: repair signing after skhd update
+
+The November 12 update installed high-level **skhd 0.2.4-9b609b1 (fast)** with the temporary self-signed `skhd-pr62-cert` identity and no Team ID, replacing its established Apple Development identity. The ordinary dispatcher was absent and Input Monitoring was denied; the separate experimental remap agent/grabber and YS remained running. This was another high-level service/signing failure, not a reproduced YS sleep/wake defect.
+
+Backed up and verified the installed bundle, staged the same updated version, and signed its embedded helper and bundle with the existing Apple Development identity. Verified the Apple-anchored strict signature, exact established designated requirement, unchanged version and installed contents before starting its normal service. The dispatcher now reports **running, event tap active, Input Monitoring granted**. The user confirmed **Right-Command tap and Right-Shift tap both work**. Other shortcuts and another sleep/wake cycle were not physically retested during this repair.
+
+Recovery artifacts: `/private/tmp/skhd-shortcut-recovery-20261112/`, including the original bundle, signed candidate and status/recovery records. Temporary paths can expire or contain partially removed bundles: verify actual contents and signatures before relying on them. The existing remap agent/grabber, custom socket, v8.5 driver, input mappings and YS 1.13.0 process were preserved. This recurrence needed no service unregister/re-register, new permission approval, permission reset or driver downgrade.
+
+For future skhd updates, preserve its established signing identity and verify the actual daemon, event tap and input permission after installation; `--start-service` success alone is insufficient. Do not assume a strict self-signed signature is equivalent to the established Apple-anchored requirement. The ordinary binary's default-socket “grabber not running” message and pinned-driver warning do not describe the separately running experimental grabber at `/private/tmp/skhd-remap.sock`.
+
 ## November 5, 2026: high-level skhd service recovery
 
 The current local physical-tap path uses the separate experimental skhd remap agent/grabber and pqrs VirtualHIDDevice driver, not Karabiner-Elements' user agents. The normal `/Applications/skhd.app` service must also run: it reads `~/.config/skhd/skhdrc` and dispatches F18/F19/Command-period commands to YS. The separate remap agent reads `remap.skhdrc`, which contains tap/hold rules rather than those high-level commands. YS consumes the generated F20 Caps prefix directly. The September audit below is historical.

@@ -1,5 +1,15 @@
 # Session Log
 
+## 2026-11-13: Restore high-level skhd after update changed its signing identity
+
+User requested fixing the missing shortcut dispatcher. The November 12 skhd update had replaced the established Apple Development signing with temporary self-signed `skhd-pr62-cert` signing and no Team ID. High-level skhd was absent and Input Monitoring denied while the separate remap agent/grabber and YS remained alive. This identifies an installation/signing regression; it does not establish a new YS sleep/wake defect.
+
+Preserved and byte/signature-verified `/Applications/skhd.app`, staged the same **0.2.4-9b609b1 fast** version, and restored the existing Apple Development identity on its embedded helper and bundle. Verified strict Apple-anchored signatures, exact established designated requirement and version equality before clean replacement; verified installed contents/signature before starting the ordinary service. Recovery artifacts and status record: `/private/tmp/skhd-shortcut-recovery-20261112/`. Initial preflight attempts aborted before modifying the installed app because an old temporary candidate was incomplete and requirement-check tooling needed correction. The scoped deployment helper passed Python compilation/import and requirement-parser checks before use.
+
+Final service diagnostics: **PID 92429**, event tap active, Input Monitoring granted. The user physically confirmed **both Right-Command and Right-Shift taps work**. Original remap agent **62578**, experimental grabber **63481**, and YS **69104** remain running. No service unregister/re-register, new permission approval, TCC reset, driver/configuration change, YS rebuild/restart or version change was needed. The ordinary skhd status command checks a default grabber socket; its grabber warning does not describe the live experimental bridge on `/private/tmp/skhd-remap.sock`. Preserve signing identity and check actual listener/process state after future skhd updates. Another sleep/wake cycle and other shortcuts were not physically retested.
+
+Updated README, current context and keyboard recovery notes. Documentation whitespace, fence and local-link checks passed. YS remains the published 1.13.0 bundle; this repair changes only the external skhd installation. The user subsequently requested committing these four documentation files. No push or new app publication was requested/performed for this repair.
+
 ## 2026-11-06: Publish and verify 1.13.0 release
 
 After pushing the pending recovery documents as `f43b4c0a201dd295dd1860b19a35479f16cf80e3`, committed the requested new version, verified DMG/checksum, release notes and aligned documentation as **`dd1bf663354ed7bfb74bb09f67f430b409b7a4a5`**, `Release YabaiSpaces 1.13.0 fresh universal build and recovery docs`. Used the mandated JJ review/new/commit workflow and advanced/pushed main through the existing HTTPS fork remote, with the stored `carcot` credential scoped per command. No force push, global account switch or credential disclosure was needed.

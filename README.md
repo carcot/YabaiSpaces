@@ -22,7 +22,7 @@ Customizable panel layout and display options
 
 ## Current version: 1.13.0
 
-This README describes the current source and locally installed `/Applications/YabaiSpaces.app`, with local keyboard routing rechecked during November 4–5, 2026 recovery. Published release DMGs may lag documentation/configuration changes; check the installed version and `--help` rather than assuming an older download supports every command below.
+This README describes the current source and locally installed `/Applications/YabaiSpaces.app`, with local keyboard routing rechecked during November 13, 2026 recovery. Published release DMGs may lag documentation/configuration changes; check the installed version and `--help` rather than assuming an older download supports every command below.
 
 **1.13.0 is a fresh clean build with updated keyboard-routing and recovery documentation.** Apart from version metadata, YS runtime code is unchanged from 1.12.0. The recent shortcut repair was made to the separate skhd installation, not bundled into YS or claimed as a new sleep/wake fix.
 
@@ -78,7 +78,7 @@ cmd - 0x2F : /Applications/YabaiSpaces.app/Contents/MacOS/YabaiIndicator space n
 ### Who handles what?
 
 - **YS** owns panel behavior, prefix timing/key consumption, application/window selection, window MRU, cycling, borders, and manual window controls.
-- **High-level skhd** (`0.2.1-79e0639`, fast build) dispatches the four commands above using `~/.config/skhd/skhdrc` and an ordinary event tap.
+- **High-level skhd** (`0.2.4-9b609b1`, fast build) dispatches the four commands above using `~/.config/skhd/skhdrc` and an ordinary event tap. The November 13 repair restored its established signing identity after an update; preserve that identity and verify an active listener after future updates. See [recovery details](docs/KEYBOARD_HANDLERS.md).
 - **Experimental skhd remap agent/grabber** reads `~/.config/skhd/remap.skhdrc`, handles physical taps/holds and application-specific rules, and uses the pqrs VirtualHIDDevice v8.5 driver. Current rules target the built-in keyboard. Caps holds remain Right Control in configured terminals/Screen Sharing and Left Command generally; Emacs/Portacle Caps exclusions and terminal Tab tap/Control hold rules remain configured.
 - **Karabiner-Elements user agents** are not the current keyboard owner. Its separate pqrs virtual-HID driver/daemon remains a dependency of the experimental grabber; do not remove or downgrade it merely because a different skhd binary prints an older pinned-version warning.
 - **Hammerspoon** is no longer responsible for the migrated YS prefix/navigation actions. Unrelated Hammerspoon automation is not removed.
