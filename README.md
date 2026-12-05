@@ -22,15 +22,15 @@ Customizable panel layout and display options
 
 ## Current version: 1.14.0
 
-This README describes the current source and locally installed `/Applications/YabaiSpaces.app`, updated December 4, 2026. Published release DMGs may lag local changes; check the installed version and `--help` rather than assuming an older download supports every command below.
+This README describes the current source and locally installed `/Applications/YabaiSpaces.app`, updated December 5, 2026. Published release DMGs may lag later local changes; check the installed version and `--help` rather than assuming an older download supports every command below.
 
-**1.14.0 protects against keyboard-triggered quits.** SwiftUI's default Quit shortcut and the panel context menu's Command-Q binding are removed. The Spaces panel consumes Command-Q while it has keyboard focus. Explicit clickable Quit menu actions remain available. See [keyboard safety and recovery](docs/KEYBOARD_HANDLERS.md). The verified universal DMG is prepared from the exact installed build; GitHub publication is pending.
+**1.14.0 protects against keyboard-triggered quits.** SwiftUI's default Quit shortcut and the panel context menu's Command-Q binding are removed. The Spaces panel consumes Command-Q while it has keyboard focus. Explicit clickable Quit menu actions remain available. See [keyboard safety and recovery](docs/KEYBOARD_HANDLERS.md). The published universal DMG contains the exact verified installed build.
 
 The memory fix and shared screenshot service remain included: both plain/excluded capture use one ownership/scaling/PNG boundary with memory and cleanup tests. Wallpaper remains separate; thumbnail timing, panel exclusion, navigation shortcuts and user settings are unchanged. See [root cause](MEMORY_LEAK_FIX.md) and [service architecture](docs/CAPTURE_SERVICE.md).
 
 The [universal 1.14.0 DMG](YabaiSpaces-1.14.0-Universal.dmg) contains the exact verified app installed locally. Check its [SHA-256 checksum](YabaiSpaces-1.14.0-Universal.dmg.sha256) and [release notes](docs/RELEASE_1.14.0.md). Use [GitHub Releases](https://github.com/carcot/YabaiSpaces/releases) for published downloads; publication verification is recorded in [SESSION_LOG.md](SESSION_LOG.md).
 
-**Published latest:** [YabaiSpaces 1.13.0](https://github.com/carcot/YabaiSpaces/releases/tag/v1.13.0) — [universal DMG](https://github.com/carcot/YabaiSpaces/releases/download/v1.13.0/YabaiSpaces-1.13.0-Universal.dmg) and [checksum](https://github.com/carcot/YabaiSpaces/releases/download/v1.13.0/YabaiSpaces-1.13.0-Universal.dmg.sha256). Both downloads were byte-compared with the verified local files.
+**Published latest:** [YabaiSpaces 1.14.0](https://github.com/carcot/YabaiSpaces/releases/tag/v1.14.0) — [universal DMG](https://github.com/carcot/YabaiSpaces/releases/download/v1.14.0/YabaiSpaces-1.14.0-Universal.dmg) and [checksum](https://github.com/carcot/YabaiSpaces/releases/download/v1.14.0/YabaiSpaces-1.14.0-Universal.dmg.sha256). Both downloads were byte-compared with the verified local files.
 
 **Older packages:** 1.10.0 contains the severe capture-buffer leak and is retained only for history; it does not include the memory fix. The retained 1.8.0 package also predates subsequent thumbnail fixes. The locally deployed 1.11.0 fix was not packaged separately; 1.12.0 includes it.
 

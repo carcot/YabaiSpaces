@@ -4,9 +4,9 @@
 macOS menu bar app that displays clickable space indicators. Integrates with Yabai for space switching.
 
 ## Current State
-- **Version:** 1.14.0 installed locally; [published latest remains 1.13.0](https://github.com/carcot/YabaiSpaces/releases/tag/v1.13.0). The local build adds Quit-shortcut protection and retains the memory fix/shared capture service. Historical 1.10.0 has the capture leak.
+- **Version:** 1.14.0 installed locally and [published as latest](https://github.com/carcot/YabaiSpaces/releases/tag/v1.14.0); both downloaded assets match verified local files. Adds Quit-shortcut protection and retains the memory fix/shared capture service. Historical 1.10.0 has the capture leak.
 - **Status:** Clean signed universal Release app verified, backed up, installed and started as PID 90437. All 58 tests passed without skips in 106.918 seconds, including panel key-equivalent handling and both backend memory/pixel/timing checks. Healthy native diagnostics and two actual panel cycles passed; no physical Command-Q was injected.
-- **Last work:** December 4, 2026 - fixed keyboard-triggered Quit, then prepared the requested universal 1.14.0 DMG/checksum and release notes from the exact verified installed build. Mounted contents, signatures, architectures and Applications link pass. Commit/push/GitHub publication are pending; see `SESSION_LOG.md` for verification and subsequent publication results.
+- **Last work:** December 5, 2026 - committed/pushed Quit protection, tests, documentation and verified universal 1.14.0 DMG/checksum as `adafca8ed441c747d314ad41c35e9fb7e05abe5a`. Published latest release, verified tag/source, and re-downloaded both assets for checksum and byte comparisons. Final publication records are a separate documentation-only follow-up; app/artifact bytes are unchanged. See `SESSION_LOG.md`.
 
 ## Key Files to Know
 | File | Purpose |

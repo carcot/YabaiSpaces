@@ -1,8 +1,8 @@
 # Installing and upgrading YabaiSpaces
 
-The verified **1.14.0** package retains the capture-memory fix/shared screenshot service and adds protection against keyboard-triggered Quit. Its [DMG](../YabaiSpaces-1.14.0-Universal.dmg), [checksum](../YabaiSpaces-1.14.0-Universal.dmg.sha256) and [release notes](RELEASE_1.14.0.md) are prepared locally; GitHub publication is pending. **1.10.0 has a severe screenshot-capture memory leak** and is historical. See the [memory investigation](../MEMORY_LEAK_FIX.md) and [shared service](CAPTURE_SERVICE.md).
+The published **1.14.0** package retains the capture-memory fix/shared screenshot service and adds protection against keyboard-triggered Quit. Download the [universal DMG](https://github.com/carcot/YabaiSpaces/releases/download/v1.14.0/YabaiSpaces-1.14.0-Universal.dmg) and [checksum](https://github.com/carcot/YabaiSpaces/releases/download/v1.14.0/YabaiSpaces-1.14.0-Universal.dmg.sha256); read the [release notes](RELEASE_1.14.0.md). **1.10.0 has a severe screenshot-capture memory leak** and is historical. See the [memory investigation](../MEMORY_LEAK_FIX.md) and [shared service](CAPTURE_SERVICE.md).
 
-The currently published [1.13.0 release](https://github.com/carcot/YabaiSpaces/releases/tag/v1.13.0) predates Quit protection. The development Mac runs **1.14.0**, which removes Quit keyboard shortcuts and blocks Command-Q in the Spaces panel. Its prepared DMG matches the installed app byte-for-byte. Read the [keyboard safety notes](KEYBOARD_HANDLERS.md) and verification in the session log. The separate skhd repair is not bundled in YS or automatically applied by this installation.
+The latest [1.14.0 release](https://github.com/carcot/YabaiSpaces/releases/tag/v1.14.0) matches the verified installed app on the development Mac. Both published assets were downloaded and byte-compared with local originals; the checksum passed. Older 1.13.0 predates Quit protection. Read the [keyboard safety notes](KEYBOARD_HANDLERS.md) and verification in the session log. The separate skhd repair is not bundled in YS or automatically applied by this installation.
 
 ## Signing and Gatekeeper
 

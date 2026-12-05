@@ -1,5 +1,13 @@
 # Session Log
 
+## 2026-12-05: Publish and verify 1.14.0
+
+Committed all pending runtime/version/test/documentation changes, new universal DMG and checksum as **`adafca8ed441c747d314ad41c35e9fb7e05abe5a`**, `Release YabaiSpaces 1.14.0 with keyboard Quit protection`. Used JJ status/diff/new/squash/commit, with a one-command snapshot-size allowance for the verified 2.4 MB DMG; no persistent size-policy change. Advanced main and pushed through the existing HTTPS fork remote using the stored `carcot` credential scoped per command. GitHub main was verified at the exact release commit before publication.
+
+Uploaded both assets as a draft, verified its target, file sizes and GitHub-reported digests, then published [YabaiSpaces 1.14.0](https://github.com/carcot/YabaiSpaces/releases/tag/v1.14.0) as **latest, non-draft, non-prerelease** at **2026-12-05T06:22:39Z**. The draft initially required listing releases rather than tag lookup; it was not recreated. The final lightweight `v1.14.0` tag and release target both resolve to `adafca8ed441c747d314ad41c35e9fb7e05abe5a`. Assets: **2,441,042-byte DMG** and **99-byte checksum**. Expected/GitHub-reported DMG SHA-256: **`a3b45334e29869ea86bfe560991da1ee7f36f3c4c07bcc4470be18b94294686a`**.
+
+Downloaded both published assets to `/private/tmp/ys-1.14.0-download.lEfnuO`, verified the checksum and independently compared each file byte-for-byte with local originals. These verification downloads contribute to release download counts. The package's mounted signature/contents/architectures and its exact installed app were already verified in the preceding preparation/deployment entries; the full 58-test no-skip run applies to these unchanged runtime bytes. Rechecked installed process/native health and strict signature after publication. Updated README, installation, context and safe-development/keyboard notes with verified publication links; final records are a separate documentation-only commit/push from the release tag. No additional runtime change, rebuild, reinstall or restart was needed for publication metadata.
+
 ## 2026-12-04: Prepare requested 1.14.0 universal GitHub release
 
 User requested committing, pushing and publishing the Quit-protection changes. Reviewed the pending runtime/version/test/documentation changes and confirmed `carcot` has repository write access; no 1.14.0 release exists yet. Reused the immediately preceding clean signed universal build and **58-test, no-skip run** rather than rebuilding unchanged source. The installed app matches that build. Added release notes and packaged its exact bytes into `YabaiSpaces-1.14.0-Universal.dmg` (**2,441,042 bytes**), SHA-256 **`a3b45334e29869ea86bfe560991da1ee7f36f3c4c07bcc4470be18b94294686a`**, with a matching checksum file.
