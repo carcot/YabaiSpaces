@@ -17,6 +17,15 @@ class KeyPanel: NSPanel {
     override var canBecomeKey: Bool {
         return true
     }
+
+    override func performKeyEquivalent(with event: NSEvent) -> Bool {
+        // The navigation panel takes keyboard focus, but must never turn an
+        // unintended Command-Q into an application quit. Do not forward it.
+        if event.type == .keyDown && event.keyCode == 12 && event.modifierFlags.contains(.command) {
+            return true
+        }
+        return super.performKeyEquivalent(with: event)
+    }
 }
 
 // Policy for cursor restoration when panel closes

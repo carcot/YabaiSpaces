@@ -354,7 +354,7 @@ class PanelManager: NSObject {
         let quitItem = NSMenuItem(
             title: "Quit",
             action: #selector(quit),
-            keyEquivalent: "q"
+            keyEquivalent: ""
         )
         quitItem.target = self
         menu.addItem(quitItem)

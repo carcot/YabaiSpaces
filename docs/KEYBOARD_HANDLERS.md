@@ -1,5 +1,15 @@
 # Keyboard handlers and recovery
 
+## December 4, 2026: protect against keyboard-triggered Quit (1.14.0 local)
+
+Unified logs show the installed 1.13.0 process handling `performKeyEquivalent:` → `sendAction:` → `terminate:` at **18:53:30 on December 4** and exiting normally. The November 24 exit has the same sequence. No YS crash report was found. The exact key combination was not recorded, so Command-Q is a source-supported explanation rather than an observed keystroke. Memory-pressure reports examined did not mark YS as killed, and macOS had not rebooted.
+
+The Spaces panel deliberately becomes the key window to receive navigation keys even though its style is nonactivating. Unhandled input can reach AppKit key-equivalent dispatch. SwiftUI supplied a default termination command, and the panel context menu separately declared a Command-Q Quit item; the status menu's explicit Quit already had no shortcut. A menu-bar utility can receive keyboard input through its panel without visibly replacing the foreground application's menu bar.
+
+Removed SwiftUI's `.appTermination` command group and the context-menu Quit key equivalent. `KeyPanel.performKeyEquivalent(with:)` now consumes Command-Q key-down events, including additional modifiers, before normal panel shortcut dispatch. Clickable Quit actions remain in the status and context menus. Other applications' shortcuts, panel navigation, capture ordering and keyboard remapping are unchanged; input is not reposted to another application.
+
+`test_quit_shortcuts.py` compiles the production panel class into an AppKit harness, verifies Command-Q variants cannot dispatch a Quit action, checks ordinary input still passes through, and verifies explicit menu selection still dispatches. Source guards protect removal of both keyboard Quit definitions. All 58 tests passed with no skips; clean signed universal 1.14.0 was installed and started with healthy native diagnostics and two panel cycles. No Command-Q was injected into the user's session. See [deployment record](../SESSION_LOG.md). GitHub's 1.13.0 package predates this fix.
+
 ## November 13, 2026: repair signing after skhd update
 
 The November 12 update installed high-level **skhd 0.2.4-9b609b1 (fast)** with the temporary self-signed `skhd-pr62-cert` identity and no Team ID, replacing its established Apple Development identity. The ordinary dispatcher was absent and Input Monitoring was denied; the separate experimental remap agent/grabber and YS remained running. This was another high-level service/signing failure, not a reproduced YS sleep/wake defect.

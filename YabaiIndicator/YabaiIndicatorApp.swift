@@ -34,6 +34,10 @@ struct YabaiIndicatorApp: App {
         Settings {
             SettingsView()
         }
+        .commands {
+            // Keep explicit menu Quit actions; remove SwiftUI's default Cmd-Q.
+            CommandGroup(replacing: .appTermination) { }
+        }
 
     }
 }

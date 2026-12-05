@@ -20,21 +20,21 @@ Customizable panel layout and display options
 
 </div>
 
-## Current version: 1.13.0
+## Current version: 1.14.0
 
-This README describes the current source and locally installed `/Applications/YabaiSpaces.app`, with local keyboard routing rechecked during November 13, 2026 recovery. Published release DMGs may lag documentation/configuration changes; check the installed version and `--help` rather than assuming an older download supports every command below.
+This README describes the current source and locally installed `/Applications/YabaiSpaces.app`, updated December 4, 2026. Published release DMGs may lag local changes; check the installed version and `--help` rather than assuming an older download supports every command below.
 
-**1.13.0 is a fresh clean build with updated keyboard-routing and recovery documentation.** Apart from version metadata, YS runtime code is unchanged from 1.12.0. The recent shortcut repair was made to the separate skhd installation, not bundled into YS or claimed as a new sleep/wake fix.
+**1.14.0 protects against keyboard-triggered quits.** SwiftUI's default Quit shortcut and the panel context menu's Command-Q binding are removed. The Spaces panel consumes Command-Q while it has keyboard focus. Explicit clickable Quit menu actions remain available. See [keyboard safety and recovery](docs/KEYBOARD_HANDLERS.md). The verified universal DMG is prepared from the exact installed build; GitHub publication is pending.
 
-The memory fix and shared screenshot service remain included: both plain/excluded capture use one ownership/scaling/PNG boundary with memory and cleanup tests. Wallpaper remains separate; thumbnail timing, panel exclusion, keyboard shortcuts and user settings are unchanged. See [root cause](MEMORY_LEAK_FIX.md) and [service architecture](docs/CAPTURE_SERVICE.md).
+The memory fix and shared screenshot service remain included: both plain/excluded capture use one ownership/scaling/PNG boundary with memory and cleanup tests. Wallpaper remains separate; thumbnail timing, panel exclusion, navigation shortcuts and user settings are unchanged. See [root cause](MEMORY_LEAK_FIX.md) and [service architecture](docs/CAPTURE_SERVICE.md).
 
-The [universal 1.13.0 DMG](YabaiSpaces-1.13.0-Universal.dmg) contains the exact verified app installed locally. Check its [SHA-256 checksum](YabaiSpaces-1.13.0-Universal.dmg.sha256) and [release notes](docs/RELEASE_1.13.0.md). Use [GitHub Releases](https://github.com/carcot/YabaiSpaces/releases) for published downloads; publication verification is recorded in [SESSION_LOG.md](SESSION_LOG.md).
+The [universal 1.14.0 DMG](YabaiSpaces-1.14.0-Universal.dmg) contains the exact verified app installed locally. Check its [SHA-256 checksum](YabaiSpaces-1.14.0-Universal.dmg.sha256) and [release notes](docs/RELEASE_1.14.0.md). Use [GitHub Releases](https://github.com/carcot/YabaiSpaces/releases) for published downloads; publication verification is recorded in [SESSION_LOG.md](SESSION_LOG.md).
 
 **Published latest:** [YabaiSpaces 1.13.0](https://github.com/carcot/YabaiSpaces/releases/tag/v1.13.0) — [universal DMG](https://github.com/carcot/YabaiSpaces/releases/download/v1.13.0/YabaiSpaces-1.13.0-Universal.dmg) and [checksum](https://github.com/carcot/YabaiSpaces/releases/download/v1.13.0/YabaiSpaces-1.13.0-Universal.dmg.sha256). Both downloads were byte-compared with the verified local files.
 
 **Older packages:** 1.10.0 contains the severe capture-buffer leak and is retained only for history; it does not include the memory fix. The retained 1.8.0 package also predates subsequent thumbnail fixes. The locally deployed 1.11.0 fix was not packaged separately; 1.12.0 includes it.
 
-**Distribution warning:** the current local app and 1.13.0 package are **Apple Development signed, not Developer ID signed/notarized for public distribution**. Launching successfully on the development Mac does not establish Gatekeeper acceptance elsewhere. See [installation and Gatekeeper guidance](docs/INSTALLATION.md#signing-and-gatekeeper) before installing a downloaded build.
+**Distribution warning:** the current app and 1.14.0 package are **Apple Development signed, not Developer ID signed/notarized for public distribution**. Launching successfully on the development Mac does not establish Gatekeeper acceptance elsewhere. See [installation and Gatekeeper guidance](docs/INSTALLATION.md#signing-and-gatekeeper) before installing a downloaded build.
 
 ## Features
 
@@ -63,6 +63,7 @@ The current local setup has **two skhd layers**: an experimental remap agent/gra
 | Caps tap, then a configured letter | Jump to the latest eligible matching application/window | skhd remapper emits unmodified F20 → YS directly |
 | Left-Command tap | No YS action; normal Command behavior remains | Its former Karabiner tap rule was removed |
 | Command-L | Normal shortcut in the focused application | The global skhd binding was removed |
+| Command-Q while the Spaces panel has keyboard focus | Consumed without quitting YS | Panel key-equivalent guard; YS Quit menus have no keyboard shortcut |
 
 Active YS rules in `~/.config/skhd/skhdrc`:
 
@@ -302,10 +303,11 @@ When the panel is visible:
 
 The menu also exposes **Window controls**, **Edit Caps bindings…**, and **Reload Caps bindings**.
 
-## Changes leading to 1.13.0
+## Changes leading to 1.14.0
 
 | Version/update | Changes |
 | --- | --- |
+| 1.14.0 | Remove Quit keyboard shortcuts and consume Command-Q in the Spaces panel; explicit clickable Quit remains |
 | 1.13.0 | Fresh clean universal package and current keyboard/recovery documentation; no YS runtime change apart from version metadata |
 | 1.12.0 | Shared screenshot service, private plain/excluded backends, checked requests/encoding, per-request lifetime boundary and tests for both backend footprints and failure cleanup |
 | 1.11.0 (local) | Balance ownership of dynamically loaded excluded-window capture images; add a real physical-footprint growth regression while preserving thumbnail content/timing |
@@ -324,6 +326,8 @@ The menu also exposes **Window controls**, **Edit Caps bindings…**, and **Relo
 Detailed root causes, historical deployments, and verification are in [SESSION_LOG.md](SESSION_LOG.md). Historical mapping tables in the migration documents describe their dates; the active shortcut table above supersedes old Command-L/either-Command descriptions.
 
 ## Development and verification
+
+The local **1.14.0** build passed **58 tests with no skips in 106.918 seconds**, including an AppKit regression using the production panel class, plus existing real-pixel capture timing/exclusion and memory checks. An explicit clean signed universal Release build, matching designated requirement, verified backup, complete installed-content comparison, restart and two actual panel cycles passed. No Command-Q was injected into the user's applications. See [deployment and verification](SESSION_LOG.md).
 
 The packaged **1.13.0** build passed **56 tests with no skips in 105.504 seconds** and an explicit clean signed universal Release build. Plain/excluded real capture workloads each grew below 1 MiB after warm-up, and existing ownership/failure, real-pixel freshness/exclusion and ordering regressions passed. Mounted image/build/installed contents, identity/version, signatures and both architectures were verified. The exact packaged app was safely installed/restarted and checked through healthy native diagnostics and two actual panel open/close cycles. No physical keys or Space transitions were synthesized. Runtime source matches 1.12.0; this release does not establish another actual sleep/wake cycle or a multi-day memory soak. See [release notes](docs/RELEASE_1.13.0.md) and [deployment record](SESSION_LOG.md).
 

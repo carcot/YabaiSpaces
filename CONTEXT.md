@@ -4,9 +4,9 @@
 macOS menu bar app that displays clickable space indicators. Integrates with Yabai for space switching.
 
 ## Current State
-- **Version:** 1.13.0 installed locally and [published as latest](https://github.com/carcot/YabaiSpaces/releases/tag/v1.13.0); downloaded assets match verified local files. Runtime source matches 1.12.0 and retains the memory fix/shared capture service. See `SESSION_LOG.md`; historical 1.10.0 has the capture leak.
-- **Status:** Exact packaged clean signed universal Release app verified and installed/restarted; all 56 tests passed with no skips in 105.504 seconds. Both backend memory/pixel/timing checks and two actual panel cycles pass. Another real wake cycle and multi-day soak are not established by this fresh build.
-- **Last work:** November 13, 2026 - repaired the separate high-level skhd service after an update replaced its established signing identity. Preserved the updated 0.2.4-9b609b1 version, restored Apple Development signing, verified the active listener and Input Monitoring, and obtained user confirmation that Right-Command/Right-Shift taps both work. YS remains running at 1.13.0; no YS runtime change or new sleep/wake fix. Recovery documentation remains local; GitHub has not been updated.
+- **Version:** 1.14.0 installed locally; [published latest remains 1.13.0](https://github.com/carcot/YabaiSpaces/releases/tag/v1.13.0). The local build adds Quit-shortcut protection and retains the memory fix/shared capture service. Historical 1.10.0 has the capture leak.
+- **Status:** Clean signed universal Release app verified, backed up, installed and started as PID 90437. All 58 tests passed without skips in 106.918 seconds, including panel key-equivalent handling and both backend memory/pixel/timing checks. Healthy native diagnostics and two actual panel cycles passed; no physical Command-Q was injected.
+- **Last work:** December 4, 2026 - fixed keyboard-triggered Quit, then prepared the requested universal 1.14.0 DMG/checksum and release notes from the exact verified installed build. Mounted contents, signatures, architectures and Applications link pass. Commit/push/GitHub publication are pending; see `SESSION_LOG.md` for verification and subsequent publication results.
 
 ## Key Files to Know
 | File | Purpose |
@@ -30,7 +30,7 @@ python3 -m unittest discover
 
 ## Important Gotchas
 - **Keyboard layers:** Local taps now use an experimental skhd remap agent/grabber plus pqrs VirtualHIDDevice; ordinary skhd separately dispatches YS commands. Healthy remap/socket/YS state does not prove that high-level skhd is running. See `docs/KEYBOARD_HANDLERS.md` and the latest `SESSION_LOG.md` recovery entry before restarting or changing keyboard ownership.
-- **Installation:** Follow `docs/INSTALLATION.md` and `docs/RELEASE_1.13.0.md`; 1.13.0 retains the capture-memory fix and shared service. Builds use Apple Development signing, not notarized Developer ID distribution signing; check `SESSION_LOG.md` for publication status.
+- **Installation:** Follow `docs/INSTALLATION.md` and `docs/RELEASE_1.14.0.md`; 1.14.0 retains the capture-memory fix/shared service and adds Quit protection. Builds use Apple Development signing, not notarized Developer ID distribution signing; check `SESSION_LOG.md` for publication status.
 - **Preview modes:** Default Windows means wallpaper/outlines, not screenshots. Preferences → Button Style → Thumbnail enables cached screenshots for both menu bar and panel. No preference was changed by the documentation update.
 - **SIP/no-animation:** Current yabai supports fast SIP-enabled `space --focus` (7.1.19+). The separate `skip_window_focus_animation` option (7.1.22+, improved 7.1.23) is only for setups without the scripting addition; locally it remains off. See README for upstream sources and limitations.
 - **CGImage Leaks:** Always convert CGImage → PNG immediately, cache only PNG Data
